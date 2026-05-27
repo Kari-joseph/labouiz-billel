@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LABOUIZ Billel - Portfolio Professionnel 3D</title>
+    <!-- Lucide Vector Icons for Biotech & Industry aesthetics -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <!-- Biotech Custom Cursor trailing circles -->
+    <div class="custom-cursor" id="cursor-dot"></div>
+    <div class="custom-cursor-follower" id="cursor-follower"></div>
+
+    <!-- Background Canvas for Floating Biotech Particles (Water/Air elements) -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="lab-grid"></div>
+    <div class="scanner-glow"></div>
+
+    <!-- 1. Loader 3D BIOCARE -->
+    <div class="biocare-loader" id="biocare-loader">
+      <div class="loader-container">
+        <!-- 3D Double Helix strand -->
+        <div class="helix-3d" id="helix-3d">
+          <div class="helix-dot" style="--i:1"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:2"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:3"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:4"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:5"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:6"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:7"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:8"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:9"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:10"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:11"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:12"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:13"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:14"><div class="helix-dot-bar"></div></div>
+          <div class="helix-dot" style="--i:15"><div class="helix-dot-bar"></div></div>
+        </div>
+        <div class="loader-logo">
+          <i data-lucide="activity" style="color: var(--color-primary);"></i>
+          BIOCARE <span>SYSTEMS</span>
+        </div>
+        <div id="loader-status" class="loader-status">Vérification de la stérilité...</div>
+        <div class="loader-bar-container">
+          <div class="loader-progress" id="loader-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Navbar Premium Glass -->
+    <nav class="navbar" id="navbar">
+      <a href="#home" class="nav-brand interactive">
+        <div class="nav-logo-icon">B</div>
+        BIOCARE <span>[LABS]</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item active"><a href="#home" class="interactive">Accueil</a></li>
+        <li class="nav-item"><a href="#about" class="interactive">À Propos</a></li>
+        <li class="nav-item"><a href="#experience" class="interactive">Expérience</a></li>
+        <li class="nav-item"><a href="#education" class="interactive">Formation</a></li>
+        <li class="nav-item"><a href="#skills" class="interactive">Compétences</a></li>
+        <li class="nav-item"><a href="#certifications" class="interactive">Certifications</a></li>
+        <li class="nav-item"><a href="#contact" class="interactive">Contact</a></li>
+      </ul>
+      <button class="mobile-nav-toggle interactive" id="mobile-toggle" aria-label="Toggle navigation">
+        <i data-lucide="menu"></i>
+      </button>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <main class="main-wrapper">
+      
+      <!-- 3. Hero Section 3D -->
+      <section class="hero-section" id="home">
+        <div class="hero-content-grid">
+          <div class="hero-text-container">
+            <div class="hero-status-tag">
+              <span class="status-dot"></span>
+              INGÉNIEUR EN DISPONIBILITÉ PHARMACEUTIQUE
+            </div>
+            <h1 class="hero-name">
+              LABOUIZ Billel
+              <span>Chef de Section</span>
+            </h1>
+            
+            <!-- Rotating text labels -->
+            <div class="hero-title-scroller">
+              <div class="scroller-inner">
+                <div class="title-item">⚡ Maintenance Industrielle & Procédés</div>
+                <div class="title-item">💧 Stations de Traitement d'Eau Purifiée</div>
+                <div class="title-item">💨 Centrales d'Air Comprimé Médical</div>
+                <div class="title-item">⚙️ Supervision Électromécanique</div>
+              </div>
+            </div>
+
+            <p class="hero-description">
+              Ingénieur Électromécanique spécialisé dans l'assurance opérationnelle, la maintenance globale du process pharmaceutique et la régulation des utilités stériles chez <strong>BIOCARE</strong>. Garant des standards qualité BPF/ISO.
+            </p>
+
+            <div class="hero-btn-group">
+              <a href="#experience" class="btn-premium btn-primary interactive">
+                <i data-lucide="flask-conical"></i>
+                Voir le Portfolio
+              </a>
+              <a href="#contact" class="btn-premium btn-secondary interactive">
+                <i data-lucide="mail"></i>
+                Me Contacter
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive 3D CSS sculpture showing a clean reactor column model -->
+          <div class="hero-sculpture-container interactive" id="hero-sculpture">
+            <div class="reactor-3d">
+              <div class="reactor-ring ring-primary" style="--z: -40"></div>
+              <div class="reactor-ring ring-secondary" style="--z: 40"></div>
+              <div class="reactor-ring ring-center"></div>
+              <div class="reactor-core"></div>
+            </div>
+            <div class="particle-system-info">
+              <i data-lucide="refresh-cw" class="spinning" style="display:-inline-block; width:10px; height:10px;"></i>
+              Fluidics: PRESSURE STABLE (6.2 BAR)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. About Me Section -->
+      <section id="about" class="reveal-on-scroll">
+        <div class="section-header">
+          <span class="section-subtitle">Bio-Vigilance</span>
+          <h2 class="section-title">Synergie <span>Technique</span></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-summary">
+            <div class="profile-avatar-container">
+              <div class="profile-avatar-frame interactive">
+                <div class="profile-avatar-scanner"></div>
+                <div class="profile-avatar-pulse"></div>
+                <img src="/src/assets/images/bilal.png" alt="LABOUIZ Billel" class="profile-avatar-img" referrerPolicy="no-referrer" />
+              </div>
+              <div class="profile-avatar-meta">
+                <span class="meta-id">SYS_ID: B-LABOUIZ // ACTIVE</span>
+                <h3 class="meta-name">Billel LABOUIZ</h3>
+                <span class="meta-role">Ingénieur Électromécanicien - BIOCARE Labs</span>
+              </div>
+            </div>
+            <p class="about-lead">
+              Ingénieur rigoureux et proactif, j'assure la continuité de service des installations critiques de l'industrie pharmaceutique BIOCARE.
+            </p>
+            <p class="about-text">
+              Fort d'un parcours diversifié allant de la supervision de chantiers en centrales électriques (General Electric, Iberdrola) au management de lignes de production bio-médicale complexes, j'ai développé une expertise pointue dans le pilotage des systèmes d'utilités critiques (Eaux hautement purifiées, Osmose inverse, Distillation, Réseaux d'air comprimé sec sterile) et la gestion d'actifs industriels via des cadres normatifs stricts (ISO 9001, OHSAS 18001).
+            </p>
+            <div class="about-stats-grid">
+              <div class="stat-card-3d interactive">
+                <span class="stat-num">14+</span>
+                <span class="stat-label">Années d'Expérience</span>
+              </div>
+              <div class="stat-card-3d interactive">
+                <span class="stat-num">1.2GW</span>
+                <span class="stat-label">Projets d'Envergure</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Billel's core expert niches -->
+          <div class="about-visual-column">
+            <div class="visual-panel-card interactive">
+              <div class="panel-icon"><i data-lucide="droplet"></i></div>
+              <h3 class="panel-title">Eaux & Utilités</h3>
+              <p class="panel-desc">Maintenance avancée des stations de traitement, boucles d'eau purifiée et osmoseurs.</p>
+            </div>
+            <div class="visual-panel-card interactive">
+              <div class="panel-icon"><i data-lucide="wind"></i></div>
+              <h3 class="panel-title">Air Comprimé</h3>
+              <p class="panel-desc">Gestion des compresseurs industriels haute pression, filtration absolue et sécheurs d'air.</p>
+            </div>
+            <div class="visual-panel-card interactive">
+              <div class="panel-icon"><i data-lucide="settings"></i></div>
+              <h3 class="panel-title">GMAO & Méthodes</h3>
+              <p class="panel-desc">Planification préventive des arrêts techniques et déploiement de stratégies de fiabilité.</p>
+            </div>
+            <div class="visual-panel-card interactive">
+              <div class="panel-icon"><i data-lucide="shield-alert"></i></div>
+              <h3 class="panel-title">Conformité HSE</h3>
+              <p class="panel-desc">Habilitation globale aux risques électriques et rigueur QHSE pharmaceutique.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Experience Timeline 3D -->
+      <section id="experience" class="reveal-on-scroll">
+        <div class="section-header">
+          <span class="section-subtitle">Chronologie</span>
+          <h2 class="section-title">Parcours & <span>Projets</span></h2>
+        </div>
+        
+        <div class="experiences-container">
+          <!-- Fluid Flowing pulse -->
+          <div class="experiences-pipeline-pulse" id="timeline-pulse"></div>
+
+          <!-- BIOCARE Current (since June 2024) -->
+          <div class="timeline-item">
+            <div class="timeline-panel">
+              <div class="timeline-meta">
+                <span class="timeline-date">Depuis Juin 2024</span>
+                <span class="timeline-company">BIOCARE · Industrie Pharmaceutique</span>
+              </div>
+              <h3 class="timeline-role">Chef de Section Maintenance - Stations de <mark>Traitement d'Eau & Air Comprimé</mark></h3>
+              <ul class="timeline-details">
+                <li>Supervision globale des stations de production d'eau purifiée pharmaceutique et de traitement d'air hautement stérile.</li>
+                <li>Garant de la stabilité des réseaux d'utilités et maintien des pressions critiques selon les spécifications GMP.</li>
+                <li>Optimisation de la performance préventive et curative des installations de laboratoire.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Sarl Evolab (2018 - 2024) -->
+          <div class="timeline-item">
+            <div class="timeline-panel">
+              <div class="timeline-meta">
+                <span class="timeline-date">2018 - 2024</span>
+                <span class="timeline-company">Sarl Evolab · Pharmacie</span>
+              </div>
+              <h3 class="timeline-role">Ingénieur Maintenance <mark>Process & Utilités</mark></h3>
+              <ul class="timeline-details">
+                <li>Pilotage multi-systèmes : maintenance préventive des équipements de process et des utilités de l'usine pharmaceutique.</li>
+                <li>Optimisation des centrales climatiques et centrales de traitement d'air et filtration d'eau industrielle.</li>
+                <li>Amélioration des taux de disponibilité des machines de conditionnement et ensacheuses.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- BIOCARE (2016 - 2018) -->
+          <div class="timeline-item">
+            <div class="timeline-panel">
+              <div class="timeline-meta">
+                <span class="timeline-date">2016 - 2018</span>
+                <span class="timeline-company">BIOCARE · Pharmacie</span>
+              </div>
+              <h3 class="timeline-role">Ingénieur <mark>Maintenance Process</mark></h3>
+              <ul class="timeline-details">
+                <li>Gestion de l'équipe technique pour la maintenance globale des installations de fabrication pharmaceutique.</li>
+                <li>Rédaction et application des check-lists de sécurité et protocoles de qualification de maintenance corrective.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Hydro-Transfer Annaba (2015 - 2016) -->
+          <div class="timeline-item">
+            <div class="timeline-panel">
+              <div class="timeline-meta">
+                <span class="timeline-date">2015 - 2016</span>
+                <span class="timeline-company">Hydro-Transfer Annaba</span>
+              </div>
+              <h3 class="timeline-role">Ingénieur <mark>Bureau des Méthodes</mark></h3>
+              <ul class="timeline-details">
+                <li>Planification logistique de grands projets d'adduction et de distribution de fluides.</li>
+                <li>Conception, ordonnancement et industrialisation des procédures de maintenance correctrice des pompes et vannes.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Sarl Assia Sill (2014) -->
+          <div class="timeline-item">
+            <div class="timeline-panel">
+              <div class="timeline-meta">
+                <span class="timeline-date">Juin 2014 - Sept 2014</span>
+                <span class="timeline-company">Sarl Assia Sill · Travocovia (Condor)</span>
+              </div>
+              <h3 class="timeline-role">Superviseur <mark>Montage Mécanique</mark></h3>
+              <ul class="timeline-details">
+                <li>Encadrement des travaux d'assemblage mécanique sur le projet stratégique du complexe militaire de Jijel.</li>
+                <li>Surveillance rigoureuse des normes structurelles de sécurité des équipements fixes et mobiles.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Sarl USR TCE - Iberdrola Co (2011 - 2014) -->
+          <div class="timeline-item">
+            <div class="timeline-panel">
+              <div class="timeline-meta">
+                <span class="timeline-date">2011 - 2014</span>
+                <span class="timeline-company">Sarl USR TCE · Iberdrola Construction / GE</span>
+              </div>
+              <h3 class="timeline-role">Chargé d'Étude, Suivi des Travaux & <mark>Chef de Projet</mark></h3>
+              <ul class="timeline-details">
+                <li>Coordination active sur le grand chantier de réalisation de la Centrale Électrique 1200 MW à Koudiet Eddraouche (El Tarf).</li>
+                <li>Supervision des travaux de montage mécanique et des canalisations haute pression pour turbines General Electric.</li>
+                <li>Garant du respect des plannings de mise en service industriels auprès du bureau d'études technique d'Iberdrola.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Stage PMA (2011) -->
+          <div class="timeline-item">
+            <div class="timeline-panel">
+              <div class="timeline-meta">
+                <span class="timeline-date">2011</span>
+                <span class="timeline-company">PMA · ArcelorMittal Annaba</span>
+              </div>
+              <h3 class="timeline-role">Stage <mark>Immersion Industrielle</mark></h3>
+              <ul class="timeline-details">
+                <li>Stage d'observation et d'analyse technique de 15 jours sur l'infrastructure de sidérurgie lourde.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. Education Section -->
+      <section id="education" class="reveal-on-scroll">
+        <div class="section-header">
+          <span class="section-subtitle">Savoir Académique</span>
+          <h2 class="section-title">Diplômes & <span>Recherche</span></h2>
+        </div>
+
+        <div class="education-flex">
+          <div class="edu-cards-container">
+            <!-- Master 2 -->
+            <div class="edu-card-3d interactive">
+              <div class="edu-icon-shield">
+                <i data-lucide="graduation-cap"></i>
+              </div>
+              <div class="edu-info">
+                <span class="edu-period">2011</span>
+                <h3 class="edu-title">Master (2) Électromécanique Industrielle</h3>
+                <span class="edu-institution">Université Badji Mokhtar · Annaba</span>
+              </div>
+            </div>
+
+            <!-- Licence -->
+            <div class="edu-card-3d interactive">
+              <div class="edu-icon-shield">
+                <i data-lucide="award"></i>
+              </div>
+              <div class="edu-info">
+                <span class="edu-period">2009</span>
+                <h3 class="edu-title">Licence Électromécanique Industrielle</h3>
+                <span class="edu-institution">Université Badji Mokhtar · Annaba</span>
+              </div>
+            </div>
+
+            <!-- Bac -->
+            <div class="edu-card-3d interactive">
+              <div class="edu-icon-shield">
+                <i data-lucide="book-open"></i>
+              </div>
+              <div class="edu-info">
+                <span class="edu-period">2004</span>
+                <h3 class="edu-title font-sans">Baccalauréat Scientifique</h3>
+                <span class="edu-institution">Série Sciences de la Nature et de la Vie · Algerie</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Motor Visual Simulator representation (Billel's Master Thesis) -->
+          <div class="motor-simulation-panel interactive">
+            <div>
+              <div class="motor-sim-header">
+                <div class="motor-sim-title">Projet de fin d'études</div>
+                <div class="motor-sim-status">
+                  <span></span> ACTIVE SYS
+                </div>
+              </div>
+              <h3 style="font-family: var(--font-display); font-size: 1.2rem; color: #ffffff; margin-bottom: 15px; font-weight: 700;">
+                Commande vectorielle du moteur synchrone à aimants permanents (MSAP)
+              </h3>
+              <p class="motor-sim-desc">
+                Conception et régulation de flux et de couple pour actionneurs servomoteurs hautes performances. Visualisation en temps réel des composantes d'axe d et q filtrés.
+              </p>
+            </div>
+
+            <div class="motor-wave-canvas-container">
+              <canvas id="motor-canvas"></canvas>
+            </div>
+
+            <div class="vector-diagram-telemetry">
+              <div class="telemetry-node">
+                <span class="telemetry-label">Id flux (A)</span>
+                <span class="telemetry-val" id="telemetry-flux">0.00</span>
+              </div>
+              <div class="telemetry-node">
+                <span class="telemetry-label">Iq couple (A)</span>
+                <span class="telemetry-val" id="telemetry-torque">3.42</span>
+              </div>
+              <div class="telemetry-node">
+                <span class="telemetry-label">Vitesse (rpm)</span>
+                <span class="telemetry-val" id="telemetry-speed">1500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Skills & Toolsets -->
+      <section id="skills" class="reveal-on-scroll">
+        <div class="section-header">
+          <span class="section-subtitle">Ingénierie</span>
+          <h2 class="section-title">Aptitudes <span>Critiques</span></h2>
+        </div>
+
+        <div class="skills-container-layout">
+          <!-- Main visual skill lines -->
+          <div class="skills-technical-grid">
+            
+            <div class="skill-bar-node">
+              <div class="skill-meta">
+                <span class="skill-title">Maintenance de Process Pharmaceutique</span>
+                <span class="skill-percentage">95%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-gauge" style="--percent: 95"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-node">
+              <div class="skill-meta">
+                <span class="skill-title">Traitement des Eaux (Osmose Inverse / Distillation)</span>
+                <span class="skill-percentage">92%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-gauge" style="--percent: 92"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-node">
+              <div class="skill-meta">
+                <span class="skill-title">Centrales d'Air Comprimé & Utilités Sèches</span>
+                <span class="skill-percentage">90%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-gauge" style="--percent: 90"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-node">
+              <div class="skill-meta">
+                <span class="skill-title">GMAO (Gestion de Maintenance Assistée par Ordinateur)</span>
+                <span class="skill-percentage">88%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-gauge" style="--percent: 88"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-node">
+              <div class="skill-meta">
+                <span class="skill-title">Électromécanique & Régulations Industrielles</span>
+                <span class="skill-percentage">93%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-gauge" style="--percent: 93"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Tools and productivity bento layout -->
+          <div class="skills-tools-bento">
+            <h3 class="bento-title">Workspace Logiciels</h3>
+            <div class="tools-inline-flow">
+              <div class="tool-badge-3d interactive">
+                <i data-lucide="file-spreadsheet" style="color: #10b981;"></i>
+                Microsoft Excel
+              </div>
+              <div class="tool-badge-3d interactive">
+                <i data-lucide="kanban" style="color: #00b0ff;"></i>
+                MS Project
+              </div>
+              <div class="tool-badge-3d interactive">
+                <i data-lucide="mail" style="color: #05ffa1;"></i>
+                Outlook
+              </div>
+              <div class="tool-badge-3d interactive">
+                <i data-lucide="cpu" style="color: #ffb300;"></i>
+                Système GMAO
+              </div>
+              <div class="tool-badge-3d interactive">
+                <i data-lucide="globe" style="color: #8e24aa;"></i>
+                Web & Recherche
+              </div>
+            </div>
+
+            <!-- 9. Languages inside the skills panel directly (Dynamic progress circles) -->
+            <h3 class="bento-title" style="margin-top: 15px;">Langues Opérationnelles</h3>
+            <div class="languages-grid">
+              
+              <div class="lang-panel interactive">
+                <svg class="svg-lang-ring">
+                  <circle cx="45" cy="45" r="38" class="lang-ring-backdrop" stroke-width="4"/>
+                  <circle cx="45" cy="45" r="38" class="lang-ring-fill" stroke-width="4" stroke-dasharray="238" stroke-dashoffset="0"/>
+                </svg>
+                <div class="lang-info">
+                  <span class="lang-name">Arabe</span>
+                  <span class="lang-fluency font-sans">Maternelle</span>
+                </div>
+              </div>
+
+              <div class="lang-panel interactive">
+                <svg class="svg-lang-ring">
+                  <circle cx="45" cy="45" r="38" class="lang-ring-backdrop" stroke-width="4"/>
+                  <circle cx="45" cy="45" r="38" class="lang-ring-fill" stroke-width="4" stroke-dasharray="238" stroke-dashoffset="15"/>
+                </svg>
+                <div class="lang-info">
+                  <span class="lang-name font-sans">Français</span>
+                  <span class="lang-fluency">Bilingue</span>
+                </div>
+              </div>
+
+              <div class="lang-panel interactive">
+                <svg class="svg-lang-ring">
+                  <circle cx="45" cy="45" r="38" class="lang-ring-backdrop" stroke-width="4"/>
+                  <circle cx="45" cy="45" r="38" class="lang-ring-fill" stroke-width="4" stroke-dasharray="238" stroke-dashoffset="71"/>
+                </svg>
+                <div class="lang-info">
+                  <span class="lang-name font-sans">Anglais</span>
+                  <span class="lang-fluency">Technique</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Certifications Section -->
+      <section id="certifications" class="reveal-on-scroll">
+        <div class="section-header">
+          <span class="section-subtitle">Qualifications</span>
+          <h2 class="section-title">Formations & <span>Certificats</span></h2>
+        </div>
+
+        <div class="certs-grid" id="certs-container">
+          
+          <div class="cert-card-3d interactive">
+            <div class="cert-icon-box"><i data-lucide="shield-check"></i></div>
+            <div class="cert-info">
+              <span class="cert-date">2010</span>
+              <h3 class="cert-name">Superviseur HSE</h3>
+              <span class="cert-badge-standard">Hygiène & Sécurité</span>
+            </div>
+          </div>
+
+          <div class="cert-card-3d interactive">
+            <div class="cert-icon-box"><i data-lucide="zap"></i></div>
+            <div class="cert-info">
+              <span class="cert-date">2012</span>
+              <h3 class="cert-name">Habilitation Risques Électriques</h3>
+              <span class="cert-badge-standard">Sécurité Industrielle</span>
+            </div>
+          </div>
+
+          <div class="cert-card-3d interactive">
+            <div class="cert-icon-box"><i data-lucide="check-square"></i></div>
+            <div class="cert-info">
+              <span class="cert-date">2013</span>
+              <h3 class="cert-name">Pilote de Projet ISO 9001</h3>
+              <span class="cert-badge-standard">Version 2008 / 9001</span>
+            </div>
+          </div>
+
+          <div class="cert-card-3d interactive">
+            <div class="cert-icon-box"><i data-lucide="recycle"></i></div>
+            <div class="cert-info">
+              <span class="cert-date">2013</span>
+              <h3 class="cert-name">Management ISO 14001</h3>
+              <span class="cert-badge-standard">Version 2004</span>
+            </div>
+          </div>
+
+          <div class="cert-card-3d interactive">
+            <div class="cert-icon-box"><i data-lucide="heart-handshake"></i></div>
+            <div class="cert-info">
+              <span class="cert-date">2013</span>
+              <h3 class="cert-name">Sûreté OHSAS 18001</h3>
+              <span class="cert-badge-standard">Sûreté du Travail</span>
+            </div>
+          </div>
+
+          <div class="cert-card-3d interactive">
+            <div class="cert-icon-box"><i data-lucide="sun"></i></div>
+            <div class="cert-info">
+              <span class="cert-date">2014</span>
+              <h3 class="cert-name font-sans">Réseaux Solaires Photovoltaïques</h3>
+              <span class="cert-badge-standard">Installations Éléctriques</span>
+            </div>
+          </div>
+
+          <div class="cert-card-3d interactive" style="grid-column: span 1;">
+            <div class="cert-icon-box"><i data-lucide="users"></i></div>
+            <div class="cert-info">
+              <span class="cert-date">2025</span>
+              <h3 class="cert-name">Maître Apprentissage</h3>
+              <span class="cert-badge-standard">Maint. Industrielle</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 10. Contact Section -->
+      <section id="contact" class="reveal-on-scroll">
+        <div class="section-header">
+          <span class="section-subtitle">Canaux</span>
+          <h2 class="section-title">Prendre <span>Contact</span></h2>
+        </div>
+
+        <div class="contact-layout-grid">
+          <!-- Sidebar coords with clinical copy action -->
+          <div class="contact-sidebar">
+            
+            <div class="contact-card-info interactive" id="copy-phone" title="Cliquer pour copier le numéro">
+              <div class="contact-icon-frame"><i data-lucide="phone"></i></div>
+              <div class="contact-detail-box">
+                <span class="contact-label">Téléphone Direct</span>
+                <span class="contact-value" id="phone-val">0698.10.15.44</span>
+              </div>
+            </div>
+
+            <div class="contact-card-info interactive" id="copy-email" title="Cliquer pour copier l'email">
+              <div class="contact-icon-frame"><i data-lucide="mail"></i></div>
+              <div class="contact-detail-box">
+                <span class="contact-label">Email Professionnel</span>
+                <span class="contact-value font-mono" id="email-val">billellabouiz@yahoo.fr</span>
+              </div>
+            </div>
+
+            <div class="contact-card-info interactive" id="copy-address" title="Cliquer pour copier l'adresse">
+              <div class="contact-icon-frame"><i data-lucide="map-pin"></i></div>
+              <div class="contact-detail-box">
+                <span class="contact-label font-sans">Localisation</span>
+                <span class="contact-value font-sans" id="address-val">Ben M'hidi, W El Tarf, Algérie</span>
+              </div>
+            </div>
+
+            <!-- Additional dynamic card -->
+            <div class="contact-card-info" style="border-left-color: var(--color-secondary);">
+              <div class="contact-icon-frame" style="color: var(--color-secondary); background: rgba(0, 176, 255, 0.05);"><i data-lucide="clock"></i></div>
+              <div class="contact-detail-box">
+                <span class="contact-label">Lieu & Disponibilité</span>
+                <span class="contact-value">A Annaba / Est Algérien, Mobilité Nationale</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Futuristic Clean Form panel -->
+          <div class="contact-form-panel">
+            <h3 class="form-title-sterile font-sans">Soumettre une Requête</h3>
+            <form class="sterile-form" id="contact-form">
+              <div class="input-container">
+                <label for="name">Votre Nom</label>
+                <input type="text" id="name" class="input-field interactive" required placeholder="Nom complet..." />
+              </div>
+
+              <div class="input-container">
+                <label for="email">Votre Email</label>
+                <input type="email" id="email" class="input-field interactive" required placeholder="name@domain.com" />
+              </div>
+
+              <div class="input-container form-group-full">
+                <label for="message">Message Professionnel</label>
+                <textarea id="message" class="input-field interactive" required placeholder="Rédigez votre requête et spécifications de projet..."></textarea>
+              </div>
+
+              <div class="contact-submit-row">
+                <button type="submit" class="btn-premium btn-primary interactive" id="submit-btn">
+                  <i data-lucide="send"></i>
+                  Expédier le Message
+                </button>
+              </div>
+
+              <div id="form-toast">Message envoyé avec succès !</div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 11. Footer Premium -->
+    <footer class="footer-sterile-bg footer-sterile">
+      <div class="main-wrapper">
+        <div class="footer-grid">
+          
+          <div class="footer-branding">
+            <div class="footer-logo">
+              BIOCARE<span>[B.L]</span>
+            </div>
+            <p class="footer-desc">
+              Espace de démonstration technique d'Ingénierie de Process Pharmaceutique & Maîtrise des Utilités fluides et gazeuses.
+            </p>
+          </div>
+
+          <div class="footer-status-indicator">
+            <span class="online-dot"></span>
+            BIOCARE WATER NETWORK ONLINE
+          </div>
+
+          <div class="footer-links-row">
+            <a href="mailto:billellabouiz@yahoo.fr" class="social-circle-link interactive" title="Email"><i data-lucide="mail"></i></a>
+            <a href="tel:0698101544" class="social-circle-link interactive" title="Téléphone"><i data-lucide="phone"></i></a>
+            <a href="#home" class="social-circle-link interactive" title="Remonter"><i data-lucide="triangle"></i></a>
+          </div>
+
+        </div>
+
+        <div class="footer-divider-line"></div>
+
+        <div class="footer-bottom-row">
+          <span>&copy; 2026 LABOUIZ Billel. Tous droits réservés.</span>
+          <span>DÉPLOYÉ SUR LE RÉSEAU SÉCURISÉ BIOCARE CO.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Main Controller module -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Labouiz Billel - Portfolio",
+  "description": "Portfolio professionnel de LABOUIZ Billel, Chef Section Maintenance dans l'industrie pharmaceutique BIOCARE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
